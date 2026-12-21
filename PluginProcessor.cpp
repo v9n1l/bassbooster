@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "PluginEditor.h"
 
 BassBoosterProcessor::BassBoosterProcessor()
     : AudioProcessor (BusesProperties()
@@ -147,12 +148,15 @@ void BassBoosterProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce:
     }
 
     buffer.applyGain (outG);
+
+    const float pk = buffer.getMagnitude (0, numSamples);
+    if (pk > outputPeak.load())
+        outputPeak.store (pk);
 }
 
 juce::AudioProcessorEditor* BassBoosterProcessor::createEditor()
 {
-    // Готовый интерфейс с ручками для всех параметров
-    return new juce::GenericAudioProcessorEditor (*this);
+    return new BassBoosterEditor (*this);
 }
 
 void BassBoosterProcessor::getStateInformation (juce::MemoryBlock& destData)

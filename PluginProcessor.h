@@ -34,6 +34,9 @@ public:
 
     juce::AudioProcessorValueTreeState apvts;
 
+    // Пиковый уровень выходного сигнала: по нему трясётся картинка
+    std::atomic<float> outputPeak { 0.0f };
+
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     void updateFilters();
