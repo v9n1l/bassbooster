@@ -19,13 +19,13 @@ juce_add_plugin(BassBooster
     NEEDS_MIDI_OUTPUT FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
-juce_add_binary_data(BassBoosterData SOURCES Assets/garage.jpg)
+juce_add_binary_data(BassBoosterData SOURCES garage.jpg)
 
 target_sources(BassBooster PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginProcessor.h
-    Source/PluginEditor.cpp
-    Source/PluginEditor.h)
+    PluginProcessor.cpp
+    PluginProcessor.h
+    PluginEditor.cpp
+    PluginEditor.h)
 
 target_compile_definitions(BassBooster PUBLIC
     JUCE_WEB_BROWSER=0
